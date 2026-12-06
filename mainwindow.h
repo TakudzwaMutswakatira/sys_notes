@@ -4,8 +4,11 @@
 #include <QMainWindow>
 #include <QPlainTextEdit>
 #include <QWidget>
+#include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QKeyEvent>
+#include <QLabel>
+#include "commandparser.h"
 
 class TitleBar;
 
@@ -22,6 +25,9 @@ public:
     void applyRoundedCorners();
     void applyTerminalStyle();
     void applyTitleBar();
+    void clampCursor();
+    void showHistory(int direction);
+
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -33,9 +39,19 @@ protected:
 
 private:
     QPlainTextEdit *terminal;
+    QPlainTextEdit *promptArea;
     QWidget *central;
-    QVBoxLayout *layout;
+    QVBoxLayout *mainLayout;
+    QHBoxLayout *terminalLayout;
+    int promptStartPos;
     int currentDeletelim;
     TitleBar *titleBar = nullptr;
+    CommandParser* parser;
+    QStringList history;
+    int historyIndex = 0;
+
+public slots:
+    void clear();
+    void print(const QString &text, OutputKind kind = OutNormal);
 };
 #endif // MAINWINDOW_H
